@@ -1,0 +1,7 @@
+streamlit
+pypdf
+neo4j
+langchain
+langchain-text-splitters
+langchain-ollama
+pytest
