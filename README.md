@@ -1,5 +1,9 @@
 # Knowledge Graph Builder with RAG
 
+[Open Evidence explorer on GitHub Pages](https://palantiharika.github.io/knowledge-graph-builder/)
+
+Inspect extracted facts offline. Upload the JSON export from the Streamlit app, filter by file and search for an entity to trace relationships back to their source pages.
+
 Add a PDF and it becomes a graph of connected facts. Ask a question and the answer comes only from those facts, with the page each one came from.
 
 **Status:** first version, still being worked on.

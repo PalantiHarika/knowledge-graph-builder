@@ -1,4 +1,5 @@
 """The web page. Start it with: streamlit run app.py"""
+import json
 import streamlit as st
 
 from answer import answer
@@ -41,6 +42,16 @@ if question:
             for i, f in enumerate(facts, 1):
                 st.write(f"[{i}] {f['subject']} {f['relation']} {f['object']} "
                          f"({f['file']}, page {f['page']})")
+
+if st.button("Prepare facts for the browser explorer"):
+    records, _, _ = driver.execute_query("""
+        MATCH (a:Entity)-[r:FACT]->(b:Entity)
+        WHERE $file IS NULL OR r.file=$file
+        RETURN a.name AS subject, r.relation AS relation, b.name AS object,
+               r.file AS file, r.page AS page ORDER BY file, page, subject
+    """, file=source)
+    st.download_button("Download facts JSON", json.dumps([dict(row) for row in records]),
+                       "facts.json", "application/json")
 
 if st.checkbox("Show the graph"):
     edges = []
