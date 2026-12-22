@@ -34,3 +34,11 @@ Run the tests with `python -m pytest`.
 - Compare the answers with plain vector search on a set of test questions
 
 **Built with:** Python, LangChain, Neo4j, Ollama, Streamlit
+
+## Document scope
+
+Choose a filename above the question to restrict both retrieval and the graph view. All documents is the default. Files with identical names share a scope, so give distinct PDFs unique names. The selector filters results and does not provide user access control.
+
+## Evidence checks
+
+Answers without a numeric citation or with a numeric citation outside the retrieved list are withheld. This validates references, not factual correctness. Inspect the numbered source facts before relying on any answer. Ties in keyword retrieval use filename, page and fact text for consistent ordering.

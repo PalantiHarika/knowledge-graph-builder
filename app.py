@@ -2,7 +2,7 @@
 import streamlit as st
 
 from answer import answer
-from graph import all_facts, connect, save, search
+from graph import all_facts, connect, save, search, sources
 from reader import find_facts, get_llm, read_pdf
 
 st.title("Knowledge Graph Builder")
@@ -30,9 +30,11 @@ if pdf and st.button("Build the graph"):
             bar.progress(done / len(pages))
         st.success(f"Saved {count} facts from {len(pages)} pages.")
 
+source = st.selectbox("Search and graph scope", [None, *sources(driver)],
+                      format_func=lambda name: name or "All documents")
 question = st.text_input("Ask a question")
 if question:
-    facts = search(driver, question)
+    facts = search(driver, question, source)
     st.write(answer(question, facts, llm))
     if facts:
         with st.expander("Facts and sources"):
@@ -42,7 +44,7 @@ if question:
 
 if st.checkbox("Show the graph"):
     edges = []
-    for f in all_facts(driver):
+    for f in all_facts(driver, source):
         names = [f[key].replace("\\", "").replace('"', "'") for key in ("subject", "object", "relation")]
         edges.append('"{}" -> "{}" [label="{}"]'.format(*names))
     st.graphviz_chart("digraph { rankdir=LR; " + "; ".join(edges) + " }")

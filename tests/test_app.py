@@ -34,3 +34,25 @@ def test_answer_gives_numbered_facts_to_the_llm():
 
 def test_no_facts_means_no_guess():
     assert "can't find" in answer("Who?", [], None)
+
+def test_source_scope():
+    from unittest.mock import Mock
+    from graph import all_facts, search, sources
+
+    driver = Mock()
+    driver.execute_query.return_value = ([{"file": "a.pdf"}], [], [])
+    assert sources(driver) == ["a.pdf"]
+    search(driver, "Curie Curie", "a.pdf")
+    assert driver.execute_query.call_args.kwargs == dict(words=["curie"], source="a.pdf")
+    all_facts(driver, "a.pdf")
+    assert driver.execute_query.call_args.kwargs == dict(source="a.pdf")
+    search(driver, "Curie")
+    assert driver.execute_query.call_args.kwargs["source"] is None
+
+
+def test_invalid_citations_are_withheld():
+    from unittest.mock import Mock
+    model = Mock()
+    for result in ("No citation.", "Unrelated [2]", "Bad [0]", "Mixed [1] [7]"):
+        model.invoke.return_value.content = result
+        assert "can't find" in answer("Test", [dict(subject="A", relation="is", object="B")], model)
