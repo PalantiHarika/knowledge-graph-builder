@@ -1,4 +1,8 @@
+![Knowledge Graph Builder with RAG](docs/banner.svg)
+
 # Knowledge Graph Builder with RAG
+
+**[Try the live demo](https://palantiharika.github.io/ai/demos/graph.html)** · [Portfolio](https://palantiharika.github.io/ai/)
 
 [Open Evidence explorer on GitHub Pages](https://palantiharika.github.io/knowledge-graph-builder/)
 
